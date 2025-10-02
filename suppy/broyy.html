@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .fadein {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1.2s ease forwards;
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #fffafc 60%, #ffe4ec 100%);
+        }
+        header {
+            background: linear-gradient(90deg, #f8f8f8 60%, #ffe4ec 100%);
+            box-shadow: 0 2px 8px rgba(199, 21, 133, 0.08);
+            padding: 30px 0 20px 0;
+        }
+        header h1 {
+            font-size: 2.8em;
+            color: #c71585;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-family: 'Segoe Script', cursive, 'Segoe UI', sans-serif;
+            text-shadow: 1px 2px 8px #ffe4ec;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            margin: 0 18px;
+            text-decoration: none;
+            color: #c71585;
+            font-weight: bold;
+            font-size: 1.15em;
+            padding: 8px 18px;
+            border-radius: 22px;
+            transition: background 0.2s, color 0.2s;
+        }
+        nav a:hover {
+            background: #c71585;
+            color: #fff;
+            box-shadow: 0 2px 8px #ffe4ec;
+        }
+    </style>
+</head>
+<body>
+    <header style="text-align:center; padding: 30px 0; background: #f8f8f8;">
+        <h1 style="font-family: 'Segoe UI', sans-serif; font-size: 2.5em; color: #c71585; margin-bottom: 10px;">Da-belleza</h1>
+        <nav>
+            <a href="#" style="margin: 0 15px; text-decoration: none; color: #333; font-weight: bold;">Home</a>
+            <a href="#" style="margin: 0 15px; text-decoration: none; color: #333; font-weight: bold;">Makeups</a>
+            <a href="#" style="margin: 0 15px; text-decoration: none; color: #333; font-weight: bold;">Brands</a>
+        </nav>
+    </header>
+
+    <section style="max-width:900px; margin:48px auto 0 auto; background:#fff; border-radius:18px; box-shadow:0 2px 12px #c7158522; padding:40px;">
+        <h2 style="color:#c71585; font-size:2em; margin-bottom:18px;">Welcome to Da-belleza</h2>
+        <p style="color:#333; font-size:1.15em; line-height:1.7;">Discover the best in beauty, style, and self-care. Explore our wide range of products and services designed to help you look and feel your best. From makeup and skincare to professional training, Da-belleza is your trusted destination for all things beauty.</p>
+        <div style="display:flex; gap:32px; margin-top:32px; flex-wrap:wrap; justify-content:center;">
+            <img src="d77bf9d1-4fa6-4cc5-87d0-76bec810b020.jpg" alt="Makeup" style="width:220px; height:220px; object-fit:cover; border-radius:16px; box-shadow:0 2px 12px #c7158522;">
+            <img src="guy.jpg" alt="Nails" style="width:220px; height:220px; object-fit:cover; border-radius:16px; box-shadow:0 2px 12px #c7158522;">
+            <img src="make ff.webp" alt="Microblading" style="width:220px; height:220px; object-fit:cover; border-radius:16px; box-shadow:0 2px 12px #c7158522;">
+        </div>
+    </section>
+
+    <!-- Training Section -->
+    <section style="max-width:900px; margin:48px auto 0 auto; background:#fff; border-radius:18px; box-shadow:0 2px 12px #c7158522; padding:40px;">
+        <h2 style="color:#c71585; font-size:1.7em; margin-bottom:18px;">Da-belleza Training Programs</h2>
+        <p style="color:#333; font-size:1.15em; line-height:1.7;">Unlock your potential with our hands-on beauty training!<br><br>
+        <strong>What we offer:</strong>
+        <ul style="margin:12px 0 0 0; padding-left:18px;">
+            <li>Makeup, nails, and skincare workshops</li>
+            <li>Certification courses for aspiring beauty artists</li>
+            <li>One-on-one mentorship and coaching</li>
+            <li>Group masterclasses with industry experts</li>
+            <li>Networking events and community meetups</li>
+        </ul>
+        <br>
+        <strong>Why join?</strong>
+        <ul style="margin:12px 0 0 0; padding-left:18px;">
+            <li>Grow your skills and confidence</li>
+            <li>Connect with other beauty lovers</li>
+            <li>Get certified and boost your career</li>
+            <li>Stay updated with the latest trends</li>
+        </ul>
+        <br>
+        <div style="text-align:center;">
+            <a href="https://wa.me/2347087404081?text=I'm%20interested%20in%20Da-belleza%20training!" target="_blank" style="display:inline-block; margin-top:16px; background:#c71585; color:#fff; padding:12px 32px; border-radius:8px; font-weight:bold; text-decoration:none; box-shadow:0 2px 12px #c7158522;">Sign Up for Training</a>
+        </div>
+        </p>
+    </section>
+
+    <section style="max-width:900px; margin:48px auto 0 auto; background:#fff; border-radius:18px; box-shadow:0 2px 12px #c7158522; padding:40px;">
+        <h2 style="color:#c71585; font-size:1.7em; margin-bottom:18px;">What Our Clients Says</h2>
+        <div style="display:flex; gap:32px; flex-wrap:wrap; justify-content:center;">
+            <blockquote style="background:#ffe4ec; border-radius:12px; padding:24px; max-width:320px; color:#333; font-size:1.1em; box-shadow:0 2px 8px #c7158522;">“Da-belleza transformed my look! The makeup and nail services are top-notch.”<br><span style="color:#c71585; font-weight:bold;">– Shindara</span></blockquote>
+            <blockquote style="background:#ffe4ec; border-radius:12px; padding:24px; max-width:320px; color:#333; font-size:1.1em; box-shadow:0 2px 8px #c7158522;">“Professional, friendly, and always on trend. Highly recommend their training!”<br><span style="color:#c71585; font-weight:bold;">– Amaka</span></blockquote>
+            <blockquote style="background:#ffe4ec; border-radius:12px; padding:24px; max-width:320px; color:#333; font-size:1.1em; box-shadow:0 2px 8px #c7158522;">“The microblading service gave me perfect brows. Thank you Da-belleza”<br><span style="color:#c71585; font-weight:bold;">– Fatima</span></blockquote>
+             <blockquote style="background:#ffe4ec; border-radius:12px; padding:24px; max-width:320px; color:#333; font-size:1.1em; box-shadow:0 2px 8px #c7158522;">“The  Nails service are the best . Thanks Da-belleza.”<br><span style="color:#c71585; font-weight:bold;">– Mrs Fola</span></blockquote>
+            <blockquote style="background:#ffe4ec; border-radius:12px; padding:24px; max-width:320px; color:#333; font-size:1.1em; box-shadow:0 2px 8px #c7158522;">“I learned so much from the training program. The instructors are amazing!”<br><span style="color:#c71585; font-weight:bold;">– Blessing</span></blockquote>
+            <blockquote style="background:#ffe4ec; border-radius:12px; padding:24px; max-width:320px; color:#333; font-size:1.1em; box-shadow:0 2px 8px #c7158522;">“The certification helped me start my own beauty business.”<br><span style="color:#c71585; font-weight:bold;">– Peace</span></blockquote>
+        </div>
+    </section>
+
+    <section style="display: flex; justify-content: center; align-items: center; min-height: 60vh; margin-top: 48px;">
+        <form id="loginForm" action="welcome.html" method="get" style="background: #fff; padding: 32px 28px; border-radius: 16px; box-shadow: 0 4px 18px #c7158522; width: 100%; max-width: 350px;">
+            <h2 style="text-align:center; color: #c71585; margin-bottom: 22px; font-family: 'Segoe UI', sans-serif;">Login</h2>
+            <label for="username" style="display:block; margin-bottom: 8px; color: #c71585; font-weight: 500;">Username</label>
+            <input type="text" id="username" name="username" required style="width:100%; padding:10px; margin-bottom:16px; border:1px solid #c7158544; border-radius:8px;">
+
+            <label for="email" style="display:block; margin-bottom: 8px; color: #c71585; font-weight: 500;">Email</label>
+            <input type="email" id="email" name="email" required style="width:100%; padding:10px; margin-bottom:16px; border:1px solid #c7158544; border-radius:8px;">
+
+            <label for="password" style="display:block; margin-bottom: 8px; color: #c71585; font-weight: 500;">Password</label>
+            <input type="password" id="password" name="password" required style="width:100%; padding:10px; margin-bottom:22px; border:1px solid #c7158544; border-radius:8px;">
+
+            <button type="submit" style="width:100%; background:#c71585; color:#fff; padding:12px; border:none; border-radius:8px; font-size:1.1em; font-weight:bold; cursor:pointer; transition:background 0.2s;">Login</button>
+        </form>
+    </section>
+     <footer style="background:#c71585; color:#fff; text-align:center; padding:32px 0; margin-top:48px; font-size:1.1em;">
+        &copy; 2025 Da-belleza. All rights reserved. | Follow us on <a href="https://instagram.com/dabelleza" target="_blank" style="color:#fff; text-decoration:underline;">Instagram</a>
+    </footer>
+
+    <!-- Follow Us Section -->
+    <section style="max-width:900px; margin:48px auto 0 auto; background:#fff; border-radius:18px; box-shadow:0 2px 12px #c7158522; padding:40px; text-align:center;">
+        <h2 style="color:#c71585; font-size:1.7em; margin-bottom:18px;">Follow Us</h2>
+        <div style="display:flex; gap:24px; justify-content:center; margin-bottom:24px;">
+            <a href="https://instagram.com/dabelleza" target="_blank" title="Instagram"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="width:40px; height:40px; border-radius:50%; box-shadow:0 2px 8px #c7158522;"></a>
+            <a href="https://facebook.com" target="_blank" title="Facebook"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" style="width:40px; height:40px; border-radius:50%; box-shadow:0 2px 8px #c7158522;"></a>
+            <a href="https://wa.me/2347087404081" target="_blank" title="WhatsApp"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" style="width:40px; height:40px; border-radius:50%; box-shadow:0 2px 8px #c7158522;"></a>
+        </div>
+        <form id="newsletterForm" style="display:inline-block; max-width:340px; margin:0 auto;">
+            <input type="email" placeholder="Enter your email" required style="width:70%; padding:10px; border-radius:8px; border:1px solid #c7158544; font-size:1em; margin-bottom:10px;">
+            <button type="submit" style="background:#c71585; color:#fff; border:none; border-radius:8px; padding:10px 24px; font-size:1em; font-weight:bold; cursor:pointer;">Subscribe</button>
+        </form>
+        <div id="newsletterSuccess" style="display:none;color:#c71585;margin-top:10px;font-weight:500;">Thank you for subscribing!</div>
+    </section>
+
+    <script>
+        // Newsletter signup logic
+        if(document.getElementById('newsletterForm')){
+            document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.getElementById('newsletterForm').style.display = 'none';
+                document.getElementById('newsletterSuccess').style.display = 'block';
+            });
+        }
+    </script>
+
+    <!-- Gallery Section -->
+    <section style="max-width:900px; margin:48px auto 0 auto; background:#fff; border-radius:18px; box-shadow:0 2px 12px #c7158522; padding:40px; text-align:center;">
+        <h2 style="color:#c71585; font-size:1.7em; margin-bottom:18px;">Gallery</h2>
+        <div style="display:flex; gap:24px; flex-wrap:wrap; justify-content:center;">
+            <img src="make ff.webp" alt="Studio Work" style="width:180px; height:140px; object-fit:cover; border-radius:12px; box-shadow:0 2px 12px #c7158522;">
+            <img src="d77bf9d1-4fa6-4cc5-87d0-76bec810b020.jpg" alt="Makeup Art" style="width:180px; height:140px; object-fit:cover; border-radius:12px; box-shadow:0 2px 12px #c7158522;">
+            <img src="guy.jpg" alt="Nail Art" style="width:180px; height:140px; object-fit:cover; border-radius:12px; box-shadow:0 2px 12px #c7158522;">
+            <img src="bb.webp" alt="Beauty Session" style="width:180px; height:140px; object-fit:cover; border-radius:12px; box-shadow:0 2px 12px #c7158522;">
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section style="max-width:900px; margin:48px auto 0 auto; background:#fff; border-radius:18px; box-shadow:0 2px 12px #c7158522; padding:40px;">
+        <h2 style="color:#c71585; font-size:1.7em; margin-bottom:18px;">Frequently Asked Questions</h2>
+        <div style="max-width:700px; margin:0 auto; text-align:left;">
+            <h4 style="color:#c71585;">How do I book a session?</h4>
+            <p style="color:#333;">You can book online, call us, or visit our studio. Walk-ins are welcome!</p>
+            <h4 style="color:#c71585;">Do you offer training for beginners?</h4>
+            <p style="color:#333;">Yes! We offer personalized training sessions for all skill levels.</p>
+            <h4 style="color:#c71585;">What products do you use?</h4>
+            <p style="color:#333;">We use only high-quality, trusted brands for all our services.</p>
+            <h4 style="color:#c71585;">Can I order products online?</h4>
+            <p style="color:#333;">Absolutely! Visit our Shop page to order your favorite beauty products.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section style="max-width:900px; margin:48px auto 0 auto; background:#fff; border-radius:18px; box-shadow:0 2px 12px #c7158522; padding:40px; text-align:center;">
+        <h2 style="color:#c71585; font-size:1.7em; margin-bottom:18px;">Contact Us</h2>
+        <p style="color:#333; font-size:1.15em;">We'd love to hear from you! Reach out to Da-belleza:</p>
+        <ul style="color:#333; font-size:1.1em; line-height:1.7; padding-left: 20px; display:inline-block; text-align:left;">
+            <li>Email: <a href="mailto:info@dabelleza.com" style="color:#c71585;">dabellezaconcept.com</a></li>
+            <li>Phone: <a href="tel:+2347087404081" style="color:#c71585;">+234 7087404081</a></li>
+            <li>Instagram: <a href="https://instagram.com/dabelleza" target="_blank" style="color:#c71585;">@Bonabunny</a></li>
+            <li>Address: opposite Galaxy Hotel</li>
+        </ul>
+        <div style="margin-top:18px;">
+            <a href="https://wa.me/2347087404081" target="_blank" style="background:#25d366; color:#fff; font-weight:bold; padding:12px 28px; border-radius:8px; font-size:1.1em; text-decoration:none; box-shadow:0 2px 12px #25d36644;">Chat on WhatsApp</a>
+        </div>
+    </section>
+    </section>
+</body>
+</html>

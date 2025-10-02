@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Makeup - Da-belleza</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #fffafc 0%, #ffe4f1 100%);
+            margin: 0;
+            padding: 0;
+        }
+        .order-container {
+            max-width: 420px;
+            margin: 80px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 24px #c7158522;
+            padding: 40px 32px;
+            border: 2px solid #f8c3e6;
+        }
+        h2 {
+            color: #c71585;
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 2em;
+            letter-spacing: 1px;
+        }
+        .order-desc {
+            text-align: center;
+            color: #a0136a;
+            margin-bottom: 24px;
+            font-size: 1.08em;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #c71585;
+            font-weight: 500;
+        }
+        .input-icon {
+            position: relative;
+        }
+        .input-icon svg {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: #c71585;
+            opacity: 0.7;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 12px 12px 44px;
+            margin-bottom: 18px;
+            border: 1px solid #c7158544;
+            border-radius: 8px;
+            font-size: 1em;
+            background: #fffafc;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background: linear-gradient(90deg, #c71585 60%, #f8c3e6 100%);
+            color: #fff;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.15em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #c7158522;
+            transition: background 0.2s, transform 0.2s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #a0136a 60%, #f8c3e6 100%);
+            transform: scale(1.04);
+        }
+        #orderSuccess {
+            display:none;
+            text-align:center;
+            margin-top:24px;
+            color:#c71585;
+            font-size:1.25em;
+            font-weight:bold;
+            animation: popIn 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            80% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+   
+    <div class="order-container">
+        <h2>Order Now</h2>
+        <div class="order-desc">Fill in your details below to place your beauty order. We'll get you glowing in no time!</div>
+        <form id="orderForm">
+            <label for="product">Select Makeup Product</label>
+            <div class="input-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 3.87-3.13 7-7 7s-7-3.13-7-7a7 7 0 0 1 7-7zm0 2a5 5 0 0 0-5 5c0 2.76 2.24 5 5 5s5-2.24 5-5a5 5 0 0 0-5-5zm0 14c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4z"/></svg>
+                <select id="product" name="product" required>
+                    <option value="">Place Order...</option>
+                    <option value="foundation">Foundation</option>
+                    <option value="lipstick">Make up</option>
+                    <option value="eyeshadow">Nails</option>
+                    <option value="mascara">Pedicure</option>
+                    <option value="blush">Micro blading</option>
+                    <option value="powder">Eye Lashes</option>
+                </select>
+            </div>
+            <label for="quantity">Quantity</label>
+            <div class="input-icon">
+                <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2H7zm0-2h10V7H7v9zm2-7h2v5h-2V9zm4 0h2v5h-2V9z"/></svg>
+                <input type="number" id="quantity" name="quantity" min="1" max="10" required>
+            </div>
+            <label for="contact">Contact (Phone or Email)</label>
+            <div class="input-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 8V7l-3 2-2-2-2 2-2-2-2 2-2-2-3 2v1c0 5.25 3.75 9.75 9 9.75s9-4.5 9-9.75z"/></svg>
+                <input type="text" id="contact" name="contact" required placeholder="e.g. 08012345678 or email@example.com">
+            </div>
+            <label for="name">Your Name</label>
+            <div class="input-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 8 1.34 8 4v2H4v-2c0-2.66 5.3-4 8-4zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <label for="address">Time For Work</label>
+            <div class="input-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 8V4m0 0a8 8 0 1 1 0 16a8 8 0 0 1 0-16zm0 8h4"/></svg>
+                <input type="text" id="address" name="address" required>
+            </div>
+            <label for="notes">Special Requests / Notes</label>
+            <textarea id="notes" name="notes" rows="2" style="width:100%;padding:12px 12px 12px 44px;margin-bottom:18px;border:1px solid #c7158544;border-radius:8px;font-size:1em;background:#fffafc;box-sizing:border-box;"></textarea>
+            <div id="priceSummary" style="margin-bottom:16px;color:#a0136a;font-weight:500;text-align:center;"></div>
+            <button type="button" id="reviewOrder">Review Order</button>
+            <div id="orderReview" style="display:none;background:#ffe4f1;border-radius:8px;padding:16px;margin-bottom:16px;color:#c71585;font-size:1em;"></div>
+            <button type="submit" style="display:none;">Place Order</button>
+        </form>
+        <div id="orderSuccess">🎉 Your order is placed! We'll contact you soon. Thank you for choosing Da-belleza! 🎉</div>
+    </div>
+
+    <script>
+        // Price list for products
+        const prices = {
+            foundation: 3500,
+            lipstick: 2500,
+            eyeshadow: 2000,
+            mascara: 4000,
+            blush: 5000,
+            powder: 3000
+        };
+        function updatePrice() {
+            const product = document.getElementById('product').value;
+            const quantity = parseInt(document.getElementById('quantity').value) || 0;
+            let priceText = '';
+            if (product && prices[product] && quantity > 0) {
+                priceText = `Total Price: ₦${prices[product] * quantity}`;
+            }
+            document.getElementById('priceSummary').textContent = priceText;
+        }
+        document.getElementById('product').addEventListener('change', updatePrice);
+        document.getElementById('quantity').addEventListener('input', updatePrice);
+
+        // Review order before submission
+        document.getElementById('reviewOrder').addEventListener('click', function() {
+            const product = document.getElementById('product').value;
+            const quantity = document.getElementById('quantity').value;
+            const contact = document.getElementById('contact').value;
+            const name = document.getElementById('name').value;
+            const address = document.getElementById('address').value;
+            const notes = document.getElementById('notes').value;
+            let review = '';
+            if (!product || !quantity || !contact || !name || !address) {
+                review = '<span style="color:red;">Please fill all required fields.</span>';
+                document.querySelector('#orderForm button[type="submit"]').style.display = 'none';
+            } else {
+                review = `<strong>Order Summary:</strong><br>
+                Product: ${document.querySelector('#product option:checked').text}<br>
+                Quantity: ${quantity}<br>
+                Contact: ${contact}<br>
+                Name: ${name}<br>
+                Time For Work: ${address}<br>
+                Special Requests: ${notes ? notes : 'None'}<br>
+                <span style="color:#a0136a;font-weight:600;">${document.getElementById('priceSummary').textContent}</span>`;
+                document.querySelector('#orderForm button[type="submit"]').style.display = 'block';
+            }
+            document.getElementById('orderReview').innerHTML = review;
+            document.getElementById('orderReview').style.display = 'block';
+        });
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('orderForm').style.display = 'none';
+            var success = document.getElementById('orderSuccess');
+            success.style.display = 'block';
+            success.style.opacity = '0';
+            setTimeout(function() {
+                success.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         /* Heart bounce animation */
+        .heart-bounce {
+            animation: bounce 0.7s;
+        }
+        @keyframes bounce {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.3); }
+            50% { transform: scale(0.9); }
+            70% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+       
+        .carousel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+            overflow: hidden;
+            position: relative;
+            width: 1000px;
+            max-width: 98vw;
+            height: 600px;
+        }
+        .carousel img {
+            width: 480px;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 48px;
+            box-shadow: 0 6px 32px #c7158522;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            opacity: 0;
+            transition: transform 0.8s, opacity 0.8s;
+        }
+        .carousel img.active {
+            z-index: 2;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 16px 48px #c7158555;
+        }
+        .carousel img.left {
+            z-index: 1;
+            opacity: 0.6;
+            transform: translate(-220%, -50%) scale(0.85);
+        }
+        .carousel img.right {
+            z-index: 1;
+            opacity: 0.6;
+            transform: translate(120%, -50%) scale(0.85);
+        }
+        .carousel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: nowrap;
+            margin-bottom: 40px;
+            overflow: hidden;
+            position: relative;
+            width: 700px;
+            max-width: 95vw;
+            height: 180px;
+        }
+        .carousel img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px #c7158522;
+            transition: transform 0.5s;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fffafc;
+        }
+        .logo {
+            text-align: center;
+            padding: 48px 0 24px 0;
+        }
+        .logo h1 {
+            font-family: 'Segoe Script', cursive, 'Segoe UI', sans-serif;
+            font-size: 3em;
+            color: #c71585;
+            letter-spacing: 2px;
+            text-shadow: 1px 2px 8px #ffe4ec;
+            margin: 0;
+        }
+         .dropdown-menu {
+            position: absolute;
+            top: 48px;
+            left: 0;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px #c7158522;
+            min-width: 160px;
+            padding: 18px 0;
+            display: none;
+        }
+        .dropdown-menu a {
+            font-size: 1.35em;
+        }
+        .dropdown-menu.show {
+            display: block;
+        }
+         .dropdown-menu a:hover {
+            background: #f3e0ee;
+        }
+         /* Animated Hero Banner */
+        .hero-banner {
+            background: linear-gradient(120deg, #ffe4f1 0%, #fffafc 100%);
+            padding: 60px 0 40px 0;
+            text-align: center;
+            animation: fadeIn 1.2s;
+        }
+        .hero-content h1 {
+            color: #c71585;
+            font-size: 2.5em;
+            margin-bottom: 12px;
+        }
+        .hero-content p {
+            color: #a0136a;
+            font-size: 1.2em;
+            margin-bottom: 18px;
+        }
+        .cta-btn {
+            background: linear-gradient(90deg, #c71585 60%, #f8c3e6 100%);
+            color: #fff;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #c7158522;
+            transition: background 0.2s, transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .cta-btn:hover {
+            background: linear-gradient(90deg, #a0136a 60%, #f8c3e6 100%);
+            transform: scale(1.04);
+        }
+        .featured-products {
+            padding: 40px 0;
+            background: #fffafc;
+            text-align: center;
+        }
+        .featured-products h2 {
+            color: #c71585;
+            margin-bottom: 24px;
+        }
+        .product-cards {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px #c7158522;
+            padding: 18px 16px;
+            width: 220px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .product-card:hover {
+            transform: scale(1.04);
+        }
+        .product-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .product-card h3 {
+            color: #c71585;
+            margin-bottom: 6px;
+        }
+        .testimonials {
+            background: #ffe4f1;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .testimonials h2 {
+            color: #c71585;
+            margin-bottom: 24px;
+        }
+        .testimonial-carousel {
+            position: relative;
+            min-height: 90px;
+            margin-bottom: 18px;
+        }
+        .testimonial {
+            display: none;
+            font-size: 1.1em;
+            color: #a0136a;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #c7158522;
+            padding: 18px 24px;
+            margin: 0 auto;
+            max-width: 400px;
+            animation: fadeIn 0.7s;
+        }
+        .testimonial.active {
+            display: block;
+        }
+        .testimonial span {
+            display: block;
+            margin-top: 10px;
+            color: #c71585;
+            font-weight: 500;
+        }
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+        .testimonial-controls button {
+            background: #c71585;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .testimonial-controls button:hover {
+            background: #a0136a;
+        }
+        .newsletter {
+            background: #fffafc;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .newsletter h2 {
+            color: #c71585;
+            margin-bottom: 18px;
+        }
+        #newsletterForm {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 0;
+        }
+        #newsletterForm input[type="email"] {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #c7158544;
+            font-size: 1em;
+            width: 220px;
+        }
+        #newsletterForm button {
+            background: #c71585;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #newsletterForm button:hover {
+            background: #a0136a;
+        }
+        .main-footer {
+            background: #ffe4f1;
+            padding: 24px 0 10px 0;
+            text-align: center;
+        }
+        .social-icons {
+            margin-bottom: 10px;
+        }
+        .social-icons a {
+            margin: 0 8px;
+            display: inline-block;
+        }
+        .social-icons img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px #c7158522;
+            transition: transform 0.2s;
+        }
+        .social-icons img:hover {
+            transform: scale(1.1);
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body style="opacity:0; transition:opacity 0.7s;">
+</style>
+<script>
+    // Smooth fade-in on page load
+    window.addEventListener('DOMContentLoaded', function() {
+        document.body.style.opacity = '1';
+    });
+</script>
+   
+    </div>
+    <div style="position:fixed; top:24px; left:32px; z-index:1000;">
+        <a href="#" id="menuIcon" title="Menu">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#c71585" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="background:#fff; border-radius:50%; box-shadow:0 2px 8px #c7158522; padding:6px;">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+        </a>
+    <div id="menuDropdown" class="dropdown-menu">
+       
+            <a href="dabell.html" style="display:block; padding:12px 32px; color:#c71585; text-decoration:none; font-weight:500;">Home</a>
+            <a href="order-makeup.html" style="display:block; padding:12px 32px; color:#c71585; text-decoration:none; font-weight:500;">Cart</a>
+            <a href="#" style="display:block; padding:12px 32px; color:#c71585; text-decoration:none; font-weight:500;">Blog</a>
+            <a href="#" style="display:block; padding:12px 32px; color:#c71585; text-decoration:none; font-weight:500;">Contact</a>
+           <a href="#" style="display:block; padding:12px 32px; color:#c71585; text-decoration:none; font-weight:500;">Profile</a>
+        </div>
+    </div>
+    <div style="position:fixed; top:24px; right:32px; z-index:1000; display:flex; gap:16px; align-items:center;">
+</style>
+<script>
+    // Show profile picture from localStorage
+    function showMainProfilePic() {
+        var pic = localStorage.getItem('dabelleza_profile_pic');
+        var span = document.getElementById('mainProfilePic');
+        var img = document.getElementById('mainProfileImg');
+        if (pic) {
+            img.src = pic;
+            span.style.display = 'inline-block';
+        } else {
+            img.src = '';
+            span.style.display = 'none';
+        }
+    }
+    showMainProfilePic();
+    window.addEventListener('storage', showMainProfilePic);
+</script>
+    <span id="heartPlusOne" style="position:absolute; right:70px; top:-10px; color:#ff3366; font-size:1.3em; font-weight:bold; pointer-events:none; opacity:0; transition:opacity 0.5s, transform 0.5s;">+1</span>
+        <a href="profile.html" id="profileBtn" title="Profile" style="display:inline-block; position:relative;">
+            <span id="profileIcon" style="display:inline-block; width:38px; height:38px; border-radius:50%; background:#fff; box-shadow:0 2px 8px #c7158522; overflow:hidden; position:relative;">
+                <svg id="profileSvg" width="38" height="38" viewBox="0 0 24 24" fill="#fff" stroke="#c71585" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; top:0; left:0; width:100%; height:100%;">
+                    <circle cx="12" cy="8.5" r="4.5"/>
+                    <path d="M3 21c0-4.5 4.5-7 9-7s9 2.5 9 7"/>
+                </svg>
+                <img id="profileIconImg" src="" alt="Profile" style="width:100%; height:100%; object-fit:cover; border-radius:50%; display:none; position:absolute; top:0; left:0;">
+            </span>
+        </a>
+</style>
+<script>
+    // Show profile picture inside profile icon
+    function showProfileIconPic() {
+        var pic = localStorage.getItem('dabelleza_profile_pic');
+        var img = document.getElementById('profileIconImg');
+        var svg = document.getElementById('profileSvg');
+        if (pic) {
+            img.src = pic;
+            img.style.display = 'block';
+            svg.style.display = 'none';
+        } else {
+            img.src = '';
+            img.style.display = 'none';
+            svg.style.display = 'block';
+        }
+    }
+    showProfileIconPic();
+    window.addEventListener('storage', showProfileIconPic);
+</script>
+        <a href="#" id="searchBtn" title="Search" style="display:inline-block;">
+</style>
+<script>
+    // Search button opens Google in new tab
+    document.getElementById('searchBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.open('https://www.google.com/', '_blank');
+    });
+</script>
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="#fff" stroke="#c71585" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="background:#fff; border-radius:50%; box-shadow:0 2px 8px #c7158522; padding:6px;">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="18" y1="18" x2="15.5" y2="15.5"/>
+            </svg>
+        </a>
+        <a href="#" id="loveBtn" title="Love" style="display:inline-block;">
+            <svg id="loveHeart" width="38" height="38" viewBox="0 0 24 24" fill="#fff" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="background:#fff; border-radius:50%; box-shadow:0 2px 8px #c7158522; padding:6px; transition:fill 0.3s, stroke 0.3s; ">
+                <path d="M12 21s-6.5-4.33-9-7.5C1.5 9.5 4.5 6 8 6c1.54 0 3.04.99 4 2.44C13.96 6.99 15.46 6 17 6c3.5 0 6.5 3.5 5 7.5-2.5 3.17-9 7.5-9 7.5z"/>
+            </svg>
+        </a>
+</style>
+<script>
+    // Love button bounce and color change
+    const loveBtn = document.getElementById('loveBtn');
+    const loveHeart = document.getElementById('loveHeart');
+    let loved = false;
+    loveBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        loveHeart.classList.add('heart-bounce');
+        loved = !loved;
+        loveHeart.setAttribute('fill', loved ? '#ff3366' : '#fff');
+        loveHeart.setAttribute('stroke', loved ? 'transparent' : '#000');
+        // Show +1 or -1 badge
+        const plusOne = document.getElementById('heartPlusOne');
+        plusOne.textContent = loved ? '+1' : '-1';
+        plusOne.style.opacity = '1';
+        plusOne.style.transform = 'translateY(-18px)';
+        setTimeout(() => {
+            plusOne.style.opacity = '0';
+            plusOne.style.transform = 'translateY(0)';
+            loveHeart.classList.remove('heart-bounce');
+        }, 900);
+    });
+</script>
+        <a href="order-makeup.html" title="Order Makeup" style="display:inline-block;">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#c71585" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="background:#fff; border-radius:50%; box-shadow:0 2px 8px #c7158522; padding:6px;">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h7.72a2 2 0 0 0 2-1.61l1.38-7.39H6"></path>
+            </svg>
+        </a>
+    </div>
+    <div class="logo">
+        <h1>Da-belleza</h1>
+    </div>
+    <div id="mainBounce">
+        <nav style="text-align:center; margin-bottom: 32px;">
+     
+        
+        </nav>
+    </div>
+    <nav style="text-align:center; margin-bottom: 32px;">
+        <a href="#" id="homeLink" style="margin: 0 18px; text-decoration: none; color: #c71585; font-weight: bold; font-size: 1.15em; padding: 8px 18px; border-radius: 22px; transition: background 0.2s, color 0.2s;    font-family: 'Segoe Script', cursive, 'Segoe UI', sans-serif;">Home</a>
+        <a href="#" id="aboutLink" style="margin: 0 18px; text-decoration: none; color: #c71585; font-weight: bold; font-size: 1.15em; padding: 8px 18px; border-radius: 22px; transition: background 0.2s, color 0.2s;    font-family: 'Segoe Script', cursive, 'Segoe UI', sans-serif;">About Us</a>
+        <a href="#" id="servicesLink" style="margin: 0 18px; text-decoration: none; color: #c71585; font-weight: bold; font-size: 1.15em; padding: 8px 18px; border-radius: 22px; transition: background 0.2s, color 0.2s;    font-family: 'Segoe Script', cursive, 'Segoe UI', sans-serif;">Services</a>
+        <a href="#" id="contactLink" style="margin: 0 18px; text-decoration: none; color: #c71585; font-weight: bold; font-size: 1.15em; padding: 8px 18px; border-radius: 22px; transition: background 0.2s, color 0.2s;    font-family: 'Segoe Script', cursive, 'Segoe UI', sans-serif;">Contact</a>
+    <a href="broyy.html" id="trainingLink" style="margin: 0 18px; text-decoration: none; color: #c71585; font-weight: bold; font-size: 1.15em; padding: 8px 18px; border-radius: 22px; transition: background 0.2s, color 0.2s;    font-family: 'Segoe Script', cursive, 'Segoe UI', sans-serif;">Training</a>
+    </nav>
+
+        <div style="position:relative; display:flex; justify-content:center; align-items:center;">
+            <button id="carouselLeft" style="position:absolute; left:0; top:50%; transform:translateY(-50%); background:#c71585; color:#fff; border:none; border-radius:50%; width:40px; height:40px; font-size:1.5em; cursor:pointer; z-index:3;">&#8592;</button>
+            <div class="carousel" id="carousel">
+                <img src="make ff.webp" alt="Makeup Beauty">
+                <img src="d77bf9d1-4fa6-4cc5-87d0-76bec810b020.jpg" alt="Nails Beauty">
+                <img src="save.webp" alt="Microblading Beauty">
+                    <img src="Ice cream shop photoshoot _ @noellabarone.jpg" alt="Hair Styling Beauty"> 
+                <img src="f9d24067-2862-4285-831b-a47a578cdbef.jpg" alt="Spa Beauty">
+                <img src="bb.webp" alt="Massage Beauty">
+                <img src="sabinus.webp" alt="Makeup Artist Beauty">
+                    <img src="perf.webp" alt="Beauty Products">
+                    <img src="gele.webp" alt="Brows Beauty">
+                    <img src="guy.jpg" alt="Cosmetic Tools">
+            </div>
+      
+            <button id="carouselRight" style="position:absolute; right:0; top:50%; transform:translateY(-50%); background:#c71585; color:#fff; border:none; border-radius:50%; width:40px; height:40px; font-size:1.5em; cursor:pointer; z-index:3;">&#8594;</button>
+        </div>
+         <!-- Expanded About Us section as plain text -->
+    <div style="max-width:900px; margin:32px auto 0 auto; font-size:1.18em; color:#3a2a2a; line-height:1.7; font-family:'Segoe UI', Arial, sans-serif;">
+        <h2 style="color:#c71585; font-size:2em; margin-bottom:12px; display: flex;justify-content: center;align-items: center;">About Us</h2>
+        <p>
+            Welcome to Da-belleza, your premier destination for beauty, self-care, and transformation. Our mission is to empower every individual to feel confident and beautiful, inside and out. With years of experience in the beauty industry, Da-belleza offers a wide range of services including makeup artistry, nail care, microblading, skincare treatments, hair styling, and personalized beauty consultations.
+        </p>
+        <p>
+            At Da-belleza, we believe beauty is more than appearance—it's about self-expression, wellness, and joy. Our talented team is dedicated to providing exceptional service, using the latest techniques and high-quality products to ensure every client leaves feeling radiant. We also offer professional training sessions for those who wish to advance their skills in the beauty field.
+        </p>
+        <p>
+            Whether you're preparing for a special event, seeking everyday glam, or looking to learn from the best, Da-belleza is here for you. Join our community and discover the art of beauty, redefined.
+        </p>
+        <p>
+            Our story began with a passion for helping people feel their best. Over the years, Da-belleza has grown into a trusted name in the beauty industry, known for our creativity, professionalism, and genuine care for every client. We believe that beauty is unique to each person, and our approach is always personalized to your needs and style.
+        </p>
+        <p>
+            We are proud to offer a welcoming space where everyone can relax, learn, and transform. Our studio is designed to be both luxurious and comfortable, with a team that treats you like family. From the latest trends to timeless classics, we stay ahead in beauty innovation while honoring the traditions that make our craft special.
+        </p>
+        <p>
+            Community is at the heart of Da-belleza. We support local causes, empower aspiring beauty professionals, and celebrate the diversity of our clients. Your journey with us is more than a service—it's an experience, and we are grateful to be part of your story.
+        </p>
+
+    <section id="aboutSection">
+    </section>
+    <!-- Card with picture under About Us -->
+    <div style="display:flex; flex-wrap:wrap; gap:24px; justify-content:center; margin-top:32px;">
+        <div style="max-width:420px; background:#fff; border-radius:18px; box-shadow:0 4px 18px #c7158522; padding:0 0 24px 0; display:flex; flex-direction:column; align-items:center;">
+            <img src="make ff.webp" alt="Da-belleza Studio" style="width:100%; max-width:420px; height:220px; object-fit:cover; border-top-left-radius:18px; border-top-right-radius:18px;">
+            <div style="padding:18px 24px; text-align:center;">
+                <h3 style="color:#c71585; margin-bottom:8px; font-size:1.3em;">Our Studio</h3>
+                <p style="color:#333; font-size:1em;">Experience the beauty and comfort of Da-belleza. Our studio is designed to inspire and relax, with expert artists ready to help you shine.</p>
+            </div>
+        </div>
+        <div style="max-width:420px; background:#fff; border-radius:18px; box-shadow:0 4px 18px #c7158522; padding:0 0 24px 0; display:flex; flex-direction:column; align-items:center;">
+            <img src="d77bf9d1-4fa6-4cc5-87d0-76bec810b020.jpg" alt="Makeup Artistry" style="width:100%; max-width:420px; height:220px; object-fit:cover; border-top-left-radius:18px; border-top-right-radius:18px;">
+            <div style="padding:18px 24px; text-align:center;">
+                <h3 style="color:#c71585; margin-bottom:8px; font-size:1.3em;">Makeup Artistry</h3>
+                <p style="color:#333; font-size:1em;">From bridal glam to everyday looks, our makeup artists create stunning transformations tailored to your style and occasion.</p>
+            </div>
+        </div>
+        <div style="max-width:420px; background:#fff; border-radius:18px; box-shadow:0 4px 18px #c7158522; padding:0 0 24px 0; display:flex; flex-direction:column; align-items:center;">
+            <img src="bb.webp" alt="Nail & Beauty" style="width:100%; max-width:420px; height:220px; object-fit:cover; border-top-left-radius:18px; border-top-right-radius:18px;">
+            <div style="padding:18px 24px; text-align:center;">
+                <h3 style="color:#c71585; margin-bottom:8px; font-size:1.3em;">Lashes & Micro Blading</h3>
+                <p style="color:#333; font-size:1em;">Pamper yourself with our nail art, pedicures, and beauty treatments. We bring creativity and care to every detail.</p>
+            </div>
+        </div>
+        <div style="max-width:420px; background:#fff; border-radius:18px; box-shadow:0 4px 18px #c7158522; padding:0 0 24px 0; display:flex; flex-direction:column; align-items:center;">
+            <img src="f9d24067-2862-4285-831b-a47a578cdbef.jpg" alt="Training & Community" style="width:100%; max-width:420px; height:220px; object-fit:cover; border-top-left-radius:18px; border-top-right-radius:18px;">
+            <div style="padding:18px 24px; text-align:center;">
+            </div>
+        </div>
+    </div>
+     <section id="contactSection" style="display:none; max-width:600px; margin: 48px auto 0 auto; background:#fff; border-radius:16px; box-shadow:0 2px 12px #c7158522; padding:32px;">
+        <h2 style="color:#c71585;">Contact Us</h2>
+        <p style="color:#333; font-size:1.1em;">We'd love to hear from you! Reach out to Da-belleza:</p>
+        <ul style="color:#333; font-size:1.1em; line-height:1.7; padding-left: 20px;">
+            <li>Email: <a href="mailto:info@dabelleza.com" style="color:#c71585;">info@dabellezaconcept.com</a></li>
+            <li>Phone: <a href="tel:+1234567890" style="color:#c71585;">+234 7087404081</a></li>
+            <li>Instagram: <a href="https://instagram.com/dabelleza" target="_blank" style="color:#c71585;">@Bonabunny</a></li>
+            <li>Address:opposite Galaxy Hotel </li>
+        </ul>
+    </section>
+
+    <section id="servicesSection" style="display:none; max-width:600px; margin: 48px auto 0 auto; background:#fff; border-radius:16px; box-shadow:0 2px 12px #c7158522; padding:32px;">
+        <h2 style="color:#c71585;">Our Services</h2>
+        <ul style="color:#333; font-size:1.1em; line-height:1.7; padding-left: 20px;">
+            <li>Nails (manicure, pedicure, nail art)</li>
+            <li>Makeup (bridal, events, everyday looks)</li>
+            <li>Microblading & brow shaping</li>
+            <li>Facials & skincare treatments</li>
+            <li>Hair styling & coloring</li>
+            <li>Eyelash extensions</li>
+            <li>Waxing & hair removal</li>
+            <li>Beauty consultations</li>
+            <li>Personalized training sessions</li>
+            <li>And much more!</li>
+        </ul>
+    </section>
+
+    <!-- Animated Hero Banner -->
+<section class="hero-banner">
+    <div class="hero-content">
+        <h1>Welcome to Da-belleza</h1>
+        <p>Your beauty, our passion. Discover top products and services!</p>
+        <a href="order-makeup.html" class="cta-btn">Shop Now</a>
+    </div>
+</section>
+<!-- Featured Products -->
+<section class="featured-products">
+    <h2>Featured Products</h2>
+    <div class="product-cards">
+        <div class="product-card">
+            <img src="perf.webp" alt="Foundation">
+            <h3>Perfume</h3>
+            <p>Flawless coverage for every skin type.</p>
+        </div>
+        <div class="product-card">
+            <img src="save.webp" alt="Lipstick">
+            <h3>Nails</h3>
+            <p>Vibrant colors for every mood.</p>
+        </div>
+        <div class="product-card">
+            <img src="gele.webp" alt="Eye Lashes">
+            <h3>Gele</h3>
+            <p>Get the perfect look with our lashes.</p>
+        </div>
+            <div class="product-card">
+                <img src="bb.webp" alt="Massage Oil">
+                <h3>Massage Oil</h3>
+                <p>Relax and rejuvenate with our soothing oils.</p>
+            </div>
+            <div class="product-card">
+                <img src="guy.jpg" alt="Cosmetic Tools">
+                <h3>Cosmetic Tools</h3>
+                <p>Professional tools for flawless application.</p>
+            </div>
+    </div>
+</section>
+    <!-- Gallery Section -->
+    <section class="gallery" style="background:#fffafc; padding:40px 0; text-align:center;">
+        <h2 style="color:#c71585; margin-bottom:24px;">Gallery</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:24px; justify-content:center;">
+            <img src="make ff.webp" alt="Studio Work" style="width:220px; height:160px; object-fit:cover; border-radius:12px; box-shadow:0 2px 12px #c7158522;">
+            <img src="save.webp" alt="Photoshoot" style="width:220px; height:160px; object-fit:cover; border-radius:12px; box-shadow:0 2px 12px #c7158522;">
+            <img src="perf.webp" alt="Beauty Session" style="width:220px; height:160px; object-fit:cover; border-radius:12px; box-shadow:0 2px 12px #c7158522;">
+            <img src="sabinus.webp" alt="Makeup Art" style="width:220px; height:160px; object-fit:cover; border-radius:12px; box-shadow:0 2px 12px #c7158522;">
+        </div>
+    </section>
+    <!-- Team Section -->
+    <section class="team" style="background:#ffe4f1; padding:40px 0; text-align:center;">
+        <h2 style="color:#c71585; margin-bottom:24px;">Meet Our Team</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:32px; justify-content:center;">
+            <div style="background:#fff; border-radius:14px; box-shadow:0 2px 12px #c7158522; padding:24px; width:220px;">
+                <img src="girl.webp" alt="Lead Artist" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:12px;">
+                <h3 style="color:#c71585; margin-bottom:6px;">Bona Bunny</h3>
+                <p style="color:#333; font-size:1em;">Lead Makeup Artist</p>
+            </div>
+            <div style="background:#fff; border-radius:14px; box-shadow:0 2px 12px #c7158522; padding:24px; width:220px;">
+                <img src="sanu.webp" alt="Nail Specialist" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:12px;">
+                <h3 style="color:#c71585; margin-bottom:6px;">Ada Beauty</h3>
+                <p style="color:#333; font-size:1em;">Nail Specialist</p>
+            </div>
+            <div style="background:#fff; border-radius:14px; box-shadow:0 2px 12px #c7158522; padding:24px; width:220px;">
+                <img src="bobby.webp" alt="Brow Expert" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:12px;">
+                <h3 style="color:#c71585; margin-bottom:6px;">Chika Brows</h3>
+                <p style="color:#333; font-size:1em;">Brow & Microblading Expert</p>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <section class="faq" style="background:#fffafc; padding:40px 0; text-align:center;">
+        <h2 style="color:#c71585; margin-bottom:24px;">Frequently Asked Questions</h2>
+        <div style="max-width:700px; margin:0 auto; text-align:left;">
+            <div class="faq-item" style="margin-bottom:12px;">
+                <button onclick="toggleFaq(0)" style="background:#c71585; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-size:1em; width:100%; text-align:left;">How do I book an appointment?</button>
+                <div class="faq-answer" style="display:none; padding:10px; color:#333;">You can book online, call us, or visit our studio. Walk-ins are welcome!</div>
+            </div>
+            <div class="faq-item" style="margin-bottom:12px;">
+                <button onclick="toggleFaq(1)" style="background:#c71585; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-size:1em; width:100%; text-align:left;">Do you offer training for beginners?</button>
+                <div class="faq-answer" style="display:none; padding:10px; color:#333;">Yes! We offer personalized training sessions for all skill levels.</div>
+            </div>
+            <div class="faq-item" style="margin-bottom:12px;">
+                <button onclick="toggleFaq(2)" style="background:#c71585; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-size:1em; width:100%; text-align:left;">What products do you use?</button>
+                <div class="faq-answer" style="display:none; padding:10px; color:#333;">We use only high-quality, trusted brands for all our services.</div>
+            </div>
+            <div class="faq-item" style="margin-bottom:12px;">
+                <button onclick="toggleFaq(3)" style="background:#c71585; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-size:1em; width:100%; text-align:left;">Can I order products online?</button>
+                <div class="faq-answer" style="display:none; padding:10px; color:#333;">Absolutely! Visit our Shop page to order your favorite beauty products.</div>
+            </div>
+        </div>
+</section>
+<!-- Booking Button -->
+<div style="text-align:center; margin:32px 0;">
+    <a href="https://wa.me/2347087404081" target="_blank" style="background:#25d366; color:#fff; font-weight:bold; padding:16px 32px; border-radius:12px; font-size:1.2em; text-decoration:none; box-shadow:0 2px 12px #25d36644;">Book Appointment on WhatsApp</a>
+</div>
+<!-- Google Map Embed -->
+<section style="background:#fffafc; padding:40px 0; text-align:center;">
+    <h2 style="color:#c71585; margin-bottom:24px;">Find Us</h2>
+    <div style="display:flex; justify-content:center;">
+        <iframe src="https://www.google.com/maps?q=opposite+Galaxy+Hotel&output=embed" width="400" height="250" style="border:0; border-radius:12px; box-shadow:0 2px 12px #c7158522;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+</section>
+<!-- Video Introduction -->
+<section style="background:#ffe4f1; padding:40px 0; text-align:center;">
+    <h2 style="color:#c71585; margin-bottom:24px;">Watch Our Introduction</h2>
+    <video width="400" controls style="border-radius:12px; box-shadow:0 2px 12px #c7158522;">
+        <source src="lv_7524280048086420789_20250821200502.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</section>
+<!-- Blog/News Section -->
+<section style="background:#fffafc; padding:40px 0; text-align:center;">
+    <h2 style="color:#c71585; margin-bottom:24px;">Latest News</h2>
+    <div style="max-width:700px; margin:0 auto; text-align:left;">
+        <div style="background:#fff; border-radius:12px; box-shadow:0 2px 12px #c7158522; padding:18px; margin-bottom:18px;">
+            <h4 style="color:#c71585;">New Beauty Products Launched!</h4>
+            <p style="color:#333;">We just launched new products for all skin types. Visit our shop to explore the latest arrivals.</p>
+        </div>
+        <div style="background:#fff; border-radius:12px; box-shadow:0 2px 12px #c7158522; padding:18px; margin-bottom:18px;">
+            <h4 style="color:#c71585;">Upcoming Training Session</h4>
+            <p style="color:#333;">Join our next professional beauty training. Register now to reserve your spot!</p>
+        </div>
+    </div>
+</section>
+<!-- Customer Ratings -->
+<section style="background:#ffe4f1; padding:40px 0; text-align:center;">
+    <h2 style="color:#c71585; margin-bottom:24px;">Customer Ratings</h2>
+    <div style="display:flex; justify-content:center; gap:32px;">
+        <div style="background:#fff; border-radius:12px; box-shadow:0 2px 12px #c7158522; padding:18px; width:180px;">
+            <h3 style="color:#c71585;">Tomisin</h3>
+            <div style="color:#ffc107; font-size:1.5em;">★★★★★</div>
+            <p style="color:#333; font-size:1em;">Amazing service!</p>
+        </div>
+        <div style="background:#fff; border-radius:12px; box-shadow:0 2px 12px #c7158522; padding:18px; width:180px;">
+            <h3 style="color:#c71585;">Pelumi</h3>
+            <div style="color:#ffc107; font-size:1.5em;">★★★★☆</div>
+            <p style="color:#333; font-size:1em;">Great products!</p>
+        </div>
+        <div style="background:#fff; border-radius:12px; box-shadow:0 2px 12px #c7158522; padding:18px; width:180px;">
+            <h3 style="color:#c71585;">Tolu</h3>
+            <div style="color:#ffc107; font-size:1.5em;">★★★★★</div>
+            <p style="color:#333; font-size:1em;">Quick delivery!</p>
+        </div>
+    </div>
+</section>
+<style>
+    #backToTopBtn {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        background: #c71585;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        font-size: 2em;
+        box-shadow: 0 2px 12px #c7158522;
+        cursor: pointer;
+        display: none;
+        z-index: 9999;
+    }
+</style>
+<script>
+    // FAQ accordion logic
+    function toggleFaq(idx) {
+        var answers = document.querySelectorAll('.faq-answer');
+        answers.forEach((ans, i) => {
+            ans.style.display = (i === idx && ans.style.display !== 'block') ? 'block' : 'none';
+        });
+    }
+    // Back to Top button logic
+    window.addEventListener('scroll', function() {
+        var btn = document.getElementById('backToTopBtn');
+        if (window.scrollY > 300) {
+            btn.style.display = 'block';
+        } else {
+            btn.style.display = 'none';
+        }
+    });
+    function backToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+    </section>
+<!-- Testimonials Carousel -->
+<section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-carousel">
+        <div class="testimonial active">
+            <p>“Da-belleza made me feel beautiful and confident. Amazing service!”</p>
+            <span>- Ada, Lagos</span>
+        </div>
+        <div class="testimonial">
+            <p>“Best makeup products I’ve ever used. Highly recommend!”</p>
+            <span>- Chika, Osogbo</span>
+        </div>
+        <div class="testimonial">
+            <p>“Quick delivery and friendly staff. Will order again!”</p>
+            <span>- Tolu, Ibadan</span>
+        </div>
+    </div>
+    <div class="testimonial-controls">
+        <button id="prevTestimonial">‹</button>
+        <button id="nextTestimonial">›</button>
+    </div>
+</section>
+<!-- Newsletter Signup -->
+<section class="newsletter">
+    <h2>Stay Updated</h2>
+    <form id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+    </form>
+    <div id="newsletterSuccess" style="display:none;color:#c71585;margin-top:10px;font-weight:500;">Thank you for subscribing!</div>
+</section>
+<!-- Social Media Links -->
+<footer class="main-footer">
+    <div class="social-icons">
+        <a href="#" title="Instagram"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"/></a>
+        <a href="#" title="Facebook"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"/></a>
+        <a href="https://wa.me/2347087404081" target="_blank" title="WhatsApp"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"/></a>
+    </div>
+    <div style="margin-top:12px;">
+        <a href="https://wa.me/2347087404081" target="_blank" style="color:#25d366; font-weight:bold; text-decoration:none; font-size:1.15em;">Chat with us on WhatsApp: 07087404081</a>
+    </div>
+    <form style="max-width:400px; margin:24px auto; background:#fff; border-radius:12px; box-shadow:0 2px 12px #c7158522; padding:18px;" method="post" action="#">
+        <h3 style="color:#c71585; margin-bottom:12px;">Quick Contact</h3>
+        <div style="width:100%; display:flex; flex-direction:column; align-items:center;">
+            <input type="text" name="name" placeholder="Your Name" required style="box-sizing:border-box; width:100%; max-width:360px; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #c7158544; font-size:1em;">
+            <input type="email" name="email" placeholder="Your Email" required style="box-sizing:border-box; width:100%; max-width:360px; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #c7158544; font-size:1em;">
+            <textarea name="message" placeholder="Type your message here..." required style="box-sizing:border-box; width:100%; max-width:360px; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #c7158544; font-size:1em; height:80px;"></textarea>
+            <button type="submit" style="background:#c71585; color:#fff; border:none; border-radius:8px; padding:10px 24px; font-size:1em; font-weight:bold; cursor:pointer; width:100%; max-width:360px;">Send</button>
+        </div>
+    </form>
+    <p>&copy; 2025 Da-belleza. All rights reserved.</p>
+</footer>
+
+<script>
+    // Testimonials carousel logic
+    const testimonials = document.querySelectorAll('.testimonial');
+    let currentTestimonial = 0;
+    function showTestimonial(idx) {
+        testimonials.forEach((t, i) => t.classList.toggle('active', i === idx));
+    }
+    document.getElementById('prevTestimonial').onclick = function() {
+        currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+        showTestimonial(currentTestimonial);
+    };
+    document.getElementById('nextTestimonial').onclick = function() {
+        currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+        showTestimonial(currentTestimonial);
+    };
+    // Newsletter signup logic
+    if(document.getElementById('newsletterForm')){
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('newsletterForm').style.display = 'none';
+            document.getElementById('newsletterSuccess').style.display = 'block';
+        });
+    }
+</script>
+
+    <script>
+        // Menu dropdown logic with animation
+        const menuIcon = document.getElementById('menuIcon');
+        const menuDropdown = document.getElementById('menuDropdown');
+        menuIcon.addEventListener('click', function(e) {
+            e.preventDefault();
+            menuDropdown.classList.toggle('show');
+        });
+        document.addEventListener('click', function(e) {
+            if (!menuIcon.contains(e.target) && !menuDropdown.contains(e.target)) {
+                menuDropdown.classList.remove('show');
+            }
+        });
+        document.getElementById('contactLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('aboutSection').style.display = 'none';
+            document.getElementById('servicesSection').style.display = 'none';
+            document.getElementById('contactSection').style.display = 'block';
+            document.getElementById('contactSection').scrollIntoView({ behavior: 'smooth' });
+        });
+        // Carousel navigation arrows
+        document.getElementById('carouselLeft').onclick = function() {
+            current = (current - 1 + images.length) % images.length;
+            updateCarousel();
+        };
+        document.getElementById('carouselRight').onclick = function() {
+            current = (current + 1) % images.length;
+            updateCarousel();
+        };
+        // Circular carousel animation
+        const carousel = document.getElementById('carousel');
+        const images = carousel.querySelectorAll('img');
+        let current = 0;
+        function updateCarousel() {
+            images.forEach((img, i) => {
+                img.classList.remove('active', 'left', 'right');
+                img.style.opacity = 0;
+            });
+            images[current].classList.add('active');
+            images[current].style.opacity = 1;
+            // Previous image
+            let prev = (current - 1 + images.length) % images.length;
+            images[prev].classList.add('left');
+            images[prev].style.opacity = 0.6;
+            // Next image
+            let next = (current + 1) % images.length;
+            images[next].classList.add('right');
+            images[next].style.opacity = 0.6;
+        }
+        updateCarousel();
+        setInterval(() => {
+            current = (current + 1) % images.length;
+            updateCarousel();
+        }, 1800);
+        document.getElementById('aboutLink').addEventListener('click', function(e) {
+
+            e.preventDefault();
+            document.getElementById('aboutSection').style.display = 'block';
+            document.getElementById('servicesSection').style.display = 'none';
+        });
+        document.getElementById('homeLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('aboutSection').style.display = 'none';
+            document.getElementById('servicesSection').style.display = 'none';
+            setTimeout(function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 100);
+        });
+        document.getElementById('servicesLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('aboutSection').style.display = 'none';
+            document.getElementById('servicesSection').style.display = 'block';
+            document.getElementById('servicesSection').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+    <button id="backToTopBtn" onclick="backToTop()" title="Back to Top">↑</button>
+</html>
